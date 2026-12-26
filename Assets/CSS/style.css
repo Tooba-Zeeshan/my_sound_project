@@ -1,0 +1,233 @@
+
+body{
+    overflow-x: hidden;
+}
+
+
+.navbar img{
+    height: 80px;
+    width: 150px;
+
+}
+
+.navbar{
+    background-color: black;
+}
+
+.navbar a{
+    color: white;
+    margin-left: 10px;
+}
+
+.icon-link{
+    font-size: 20px;
+    margin-left: 8px;
+}
+
+.icon-link:hover{
+    color: rgb(234, 3, 203);
+}
+
+.navbar a:hover{
+    font-weight: bold;
+    color:white;
+}
+
+
+.navbar a:active{
+  color: rgb(234, 3, 203);
+}
+
+
+.hero{
+    background-image: url('../Images/hero_bg.webp');
+    min-height: 600px;
+    background-position: center;
+    background-size: cover;
+    height: auto;
+    color:white;
+}
+
+.hero h1{
+
+font-size: 60px;
+font-weight: bolder;
+
+}
+
+.hero p{
+    font-size: 20px;
+}
+
+.hero button{
+    color:white;
+
+    border-radius: 20px;
+}
+
+.hero button:hover{
+    color:white;
+}
+
+.text-btn{
+
+border: 1px solid rgb(244, 6, 141);
+background-color: rgba(244, 6, 141, 0.327);
+
+}
+
+.hero .singers img{
+
+    height: 50px;
+    width: 50px;
+    border-radius: 50px;
+    padding: 0;
+    margin-left: -18px;
+    border: 3px solid black;
+}
+
+.hero .singers{
+    width: 300px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+
+
+.music {
+    background-color: black;
+    padding: 60px;
+    min-height: 250px;
+}
+
+.music-heading {
+    color: rgb(244, 6, 141);
+    font-size: 36px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.music-text {
+    color: #aaa;
+    font-size: 16px;
+    text-align: left;
+}
+
+
+.song-card {
+    background-color: #181818;
+    padding: 12px;
+    border-radius: 10px;
+    transition: transform 3s;
+
+}
+
+
+.song-image {
+    height: 200px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    position: relative;
+}
+
+.play-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background-color: rgb(244, 6, 141);
+    color: black;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.song-info {
+    color: white;
+    padding-top: 15px;
+}
+
+.song-info h5 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.song-info p {
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.song-info span {
+    color: #777;
+    font-size: 13px;
+}
+
+.album{
+    background-color: black;
+}
+
+.album h2{
+    color: rgb(244, 6, 141);
+}
+
+.album .card{
+    background-color: #181818;
+    transition: transform 3s;
+}
+
+.album .card img{
+    border-radius: 20px;
+    padding: 0;
+}
+
+.album .card h3{
+    font-size: 20px;
+}
+
+.popular-singers{
+    background-color: black;
+}
+
+.popular-singers h2{
+    color: rgb(244, 6, 141);
+}
+
+.popular-singers img{
+    border-radius: 150px;
+    height: 250px;
+    width:250px;
+}
+
+.song-card:hover{
+transform: translateY(-20px);
+}
+
+.album .card:hover{
+    transform: translatey(-20px);
+}
+
+footer{
+    background-color: #404040;
+    color:white;
+}
+
+footer a{
+    background-color: rgb(244, 6, 141);
+    color:white;
+    padding: 10px;
+    margin-inline: 5px;
+    font-size: 20px;
+    text-decoration: none;
+    border-radius: 20px;
+    margin-top: 3px;
+}
+
+
+.songs-hero{
+    background-image: url('../Images/herobg_pages.avif');
+    color:white;
+}
