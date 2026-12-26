@@ -58,63 +58,52 @@ footers.innerHTML = `
 `;
 
 var songs = [
-    ["Pasoori", "Ali Sethi & Shae Gill", "Coke Studio Season 14","music1.webp"],
-    ["Jhol", "Maanu & Annural Khalid", "Jhol","music2.jpg"],
-    ["Kahani Suno 2.0", "Kaifi Khalil", "Kahani Suno","music3.jpg"],
-    ["Iraaday", "Abdul Hannan & Rovalio", "Iraaday","music4.jpg"],
-    ["Jo Tu Na Mila", "Asim Azhar", "Jo Tu Na Mila","music5.jpg"]
+    ["Pasoori", "Ali Sethi & Shae Gill", "Coke Studio Season 14", "music1.webp", "Coke Studio  Season 14  Pasoori  Ali Sethi x Shae Gill - Coke Studio Pakistan.mp3"],
+    ["Jhol", "Maanu & Annural Khalid", "Jhol", "music2.jpg", "Jhol  Coke Studio Pakistan  Season 15  Maanu x Annural Khalid - Coke Studio Pakistan.mp3"],
+    ["Kahani Suno 2.0", "Kaifi Khalil", "Kahani Suno", "music3.jpg", "Kaifi Khalil - Kahani Suno 2.0 [Official Music Video] - Kaifi Khalil.mp3"],
+    ["Iraaday", "Abdul Hannan & Rovalio", "Iraaday", "music4.jpg", "Abdul Hannan & Rovalio - Iraaday (Official Music Video) - Abdul Hannan.mp3"],
+    ["Jo Tu Na Mila", "Asim Azhar", "Jo Tu Na Mila", "music5.jpg", "Asim Azhar - Jo Tu Na Mila  Kunaal Vermaa - Universal Music India.mp3"]
 ];
 
 var songcontainer = document.getElementById("songContainer");
 
-for (let i = 0; i < songs.length; i++) {
-
-    songcontainer.innerHTML += `
-        <div class="col-md-3 mb-4">
-
-            <div class="song-card">
-
-                <div class="song-image"
-                style="background-image: url('Assets/Images/${songs[i][3]}');">
-
-                    <button class="play-btn text-white"><i class="fa-solid fa-play"></i> </button>
-
+if (songcontainer) {
+    for (let i = 0; i < songs.length; i++) {
+        songcontainer.innerHTML += `
+            <div class="col-md-3 mb-4">
+                <div class="song-card">
+                    <div class="song-image"
+                    style="background-image: url('Assets/Images/${songs[i][3]}');">
+                        <button class="play-btn text-white" data-song-index="${i}"
+                                aria-label="Play ${songs[i][0]}">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="song-info">
+                        <h5>${songs[i][0]}</h5>
+                        <p>${songs[i][1]}</p>
+                        <span>${songs[i][2]}</span>
+                    </div>
                 </div>
-
-                <div class="song-info">
-                    <h5>${songs[i][0]}</h5>
-                    <p>${songs[i][1]}</p>
-                    <span>${songs[i][2]}</span>
-                </div>
-
             </div>
-
-        </div>
-    `;
+        `;
+    }
 }
 
 var album = document.getElementById("album-container");
 
 
-for (var i = 0; i < songs.length; i++){
-
-
-    album.innerHTML += `
-    <div class="col-md-3 mb-3">
-
-<div class="card p-3 rounded">
-
-  <img src="./Assets/Images/${songs[i][3]}" alt="">
-
-<h3 class="text-white mt-3">${songs[i][2]}</h3>
-
-</div>
-
-  </div>
-    `;
-
-
-
+if (album) {
+    for (var i = 0; i < songs.length; i++){
+        album.innerHTML += `
+        <div class="col-md-3 mb-3">
+            <div class="card p-3 rounded">
+                <img src="./Assets/Images/${songs[i][3]}" alt="">
+                <h3 class="text-white mt-3">${songs[i][2]}</h3>
+            </div>
+        </div>
+        `;
+    }
 }
 
 
@@ -131,13 +120,67 @@ var singers = [
 
 var singerss = document.getElementById("singers");
 
-for (var row = 0; row < singers.length; row++){
-
-
-    singerss.innerHTML += `<div class="col-md-3 mb-4">
-    <img src="./Assets/Images/${singers[row][1]}" alt="">
-  </div>`;
-
-
+if (singerss) {
+    for (var row = 0; row < singers.length; row++){
+        singerss.innerHTML += `<div class="col-md-3 mb-4">
+        <img src="./Assets/Images/${singers[row][1]}" alt="">
+      </div>`;
+    }
 }
+
+var audio = new Audio();
+var currentSongIndex = -1;
+
+function setPlayButtonState(index, isPlaying) {
+    document.querySelectorAll(".play-btn").forEach(function (button) {
+        var buttonIndex = Number(button.dataset.songIndex);
+        var icon = button.querySelector("i");
+
+        if (buttonIndex === index && isPlaying) {
+            icon.className = "fa-solid fa-pause";
+            button.setAttribute("aria-label", "Pause " + songs[index][0]);
+        } else {
+            icon.className = "fa-solid fa-play";
+            button.setAttribute("aria-label", "Play " + songs[buttonIndex][0]);
+        }
+    });
+}
+
+document.querySelectorAll(".play-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+        var index = Number(button.dataset.songIndex);
+
+        if (currentSongIndex === index && !audio.paused) {
+            audio.pause();
+            setPlayButtonState(-1, false);
+            return;
+        }
+
+        if (currentSongIndex !== index) {
+            currentSongIndex = index;
+            audio.src = "Assets/Audio/" + songs[index][4];
+        }
+
+        audio.play().catch(function (error) {
+            console.error("Unable to play the selected song:", error);
+        });
+    });
+});
+
+audio.addEventListener("play", function () {
+    setPlayButtonState(currentSongIndex, true);
+});
+
+audio.addEventListener("pause", function () {
+    if (!audio.ended) {
+        setPlayButtonState(-1, false);
+    }
+});
+
+audio.addEventListener("ended", function () {
+    setPlayButtonState(-1, false);
+});
+
+
+
 
