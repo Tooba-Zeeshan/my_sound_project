@@ -17,7 +17,7 @@ navbar.innerHTML = `
           <a class="nav-link active" aria-current="page" href="songs.html">Songs</a>
         </li>
       <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Album</a>
+          <a class="nav-link active" aria-current="page" href="album.html">Album</a>
         </li>
          <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#">Music Videos</a>
@@ -26,7 +26,7 @@ navbar.innerHTML = `
           <a class="nav-link active" aria-current="page" href="#">Favourites</a>
         </li>
          <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Singer</a>
+          <a class="nav-link active" aria-current="page" href="singers.html">Singer</a>
         </li>
          <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#">Contact</a>
